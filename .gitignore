@@ -1,0 +1,20 @@
+# secrets and task documents (must never be committed)
+.env
+*.pdf
+# raw Adzuna responses (terms restrict republishing listings)
+data/recordings/
+backend/.cache/
+.superpowers/
+.impeccable/mocks/
+.impeccable/review/
+# python / node
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+node_modules/
+.next/
+# private planning notes and local sample outputs (kept on disk, not published)
+docs/superpowers/
+docs/private-notes/
+samples/*/
