@@ -5,8 +5,6 @@
 data/recordings/
 backend/.cache/
 .superpowers/
-.impeccable/mocks/
-.impeccable/review/
 # python / node
 __pycache__/
 *.pyc
@@ -18,3 +16,7 @@ node_modules/
 docs/superpowers/
 docs/private-notes/
 samples/*/
+# design-tool working files (kept on disk, not published)
+.impeccable/
+DESIGN.md
+PRODUCT.md
