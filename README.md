@@ -7,40 +7,73 @@ postings (Adzuna); the LLM only does language work.
 
 > Status: complete and exercised live on Gemini (`gemini-3.1-flash-lite`), Cloudflare Clef and Adzuna.
 > Sample briefs are not included in this repository (see `samples/README.md`);
-> 113 offline tests pass with no keys.
+> 129 offline tests pass with no keys.
 
-## How it works
+## Architecture
 
-```
- ① UNDERSTAND                 ② PLAN                    ③ GATHER                                  ④ REPORT
- intake → assess_clarity      plan_search → approve ⏸    search_agent ⇄ tools → collect_postings   analyse_batch ×N → aggregate → write_brief
-             │ unclear                                                  │ too few core (≤2 retries)      (Send, parallel)
-             ▼                                                          ▼
-         ask_user ⏸ ──► assess_clarity                               broaden → search_agent
-```
+![How the pieces fit: browser, Next.js, FastAPI, the LangGraph agent and its external services](docs/images/system-architecture.png)
 
-* **12 nodes, 4 phases**, typed state (`src/scout/state.py`), two `interrupt()` pauses resumed with
-  `Command(resume=...)` on the same thread (`MemorySaver` checkpointer).
-* **Pause 1: clarify.** *System 1* (Cloudflare **Clef**, a decision model) scores the role family and region
-  scope and returns calibrated probabilities; a rule on those scores decides whether to pause. *System 2*
-  (Gemini) only writes the question wording. If Clef is unavailable, Gemini decides; if both are, a
-  tiny heuristic does. The top-3 Clef families become the answer options.
-* **Pause 2: approve the search plan** (titles, location, days, minimum API calls) before any call is spent.
-* **Tool calling.** The jobs API is a LangChain `@tool` bound to the model; the model chooses pages
-  (it reads `count` and fetches the next page only while `count > page*50`).
-* **Routing in the graph:** `route_clarity`, `route_tools`, `route_enough` (conditional edges; broaden at most twice).
-* **Batches:** core postings are split into batches of 50 and analysed in parallel with the `Send` API.
-* **Structured output:** every LLM step returns a Pydantic model; the brief is assembled in Python.
-* **Grounding:** numbers in the LLM-written text must appear in the computed facts, otherwise one retry,
-  then a template text. Confidence tags and the hiring outlook are computed by rules, not by the LLM.
-* **Long-term memory:** a LangGraph `Store` remembers the currency/seniority a user explicitly chose (never
-  values merely defaulted from the country). It lives in process memory, so it carries across runs only in a
-  long-lived process (the planned API server), not across separate CLI invocations.
-* **Model-agnostic:** models are `provider:model` strings in `.env` (`init_chat_model`); a fallback model
-  wraps every structured call.
+The browser talks to a Next.js app, which starts and resumes runs through FastAPI and receives the agent's progress
+as Server-Sent Events. The agent is a LangGraph `StateGraph`. One rule holds in every node: the LLM does language
+work only. A decision model (Cloudflare Clef) or plain rules make the decisions, and Python computes every figure.
 
-Design rationale and evidence: the decision log [`docs/assumptions.md`](docs/assumptions.md) (includes what five real
-Adzuna calls taught us) and the short [`docs/writeup.md`](docs/writeup.md).
+![The agent graph: 12 nodes, two pauses, three routing decisions](docs/images/agent-graph.png)
+
+* Two `interrupt()` pauses, each in its own node, resumed with `Command(resume=...)` on the same `thread_id`
+  through a checkpointer. A resumed node re-runs from its start, so a pause inside an LLM node could change what the
+  user just approved.
+* Tool calling: the jobs API is a LangChain `@tool` bound to the model, which chooses the searches and the pages.
+* Structured output: every LLM step returns a Pydantic model; the brief itself is assembled in Python.
+* Long-term memory: a LangGraph `Store` remembers the currency and seniority a user explicitly chose.
+* Model-agnostic: models are `provider:model` strings in `.env` (`init_chat_model`), with a fallback model on
+  every structured call.
+
+### Nodes
+
+| Node | Kind | What it does |
+|---|---|---|
+| `intake` | Python | Validates the form, picks the currency (a saved choice, else the country's), and loads saved preferences from the Store. |
+| `assess_clarity` | Decision model, then LLM | Clef scores role family, role specificity and location scope. Clear scores skip the pause. Unclear scores go to Gemini to word at most three questions. A borderline score, or Clef being down, hands the whole judgement to Gemini, and a one-word generic role is caught by a simple rule if both fail. |
+| `ask_user` | Pause 1 | `interrupt()` with the questions. Answers are keyed by field, not by the ids the LLM invented. |
+| `plan_search` | Python plus a narrow LLM call | The LLM proposes a clean title and synonyms. Python dedupes them, puts the clarified title first and caps the list at three. |
+| `approve_plan` | Pause 2 | `interrupt()` with the plan. Edits are validated: an empty title list restores the original, and a blank location means country-wide. |
+| `search_agent` | LLM with tools | Decides which `search_jobs` calls to make. Code removes repeated queries and pages past the last result, pins the country to the plan's, and trims calls to the budget. |
+| `tools` | Tool node | Cache, then a 5-per-minute rate limiter, then the jobs API, with retries after 1, 2 and 4 seconds. A failure comes back as a structured error, not an exception. |
+| `collect_postings` | Python plus the decision model | Parses, cleans text, deduplicates and labels postings core, adjacent or excluded. |
+| `broaden` | Python | Tries, in order: an unsearched title variant, a wider location (city, then state, then country), a 60-day window. At most two retries. |
+| `analyse_batch` | LLM (fast), parallel | One call per batch of 50 core postings, at most three at once. Extracts skills per posting. A failed batch becomes an empty result plus a note. |
+| `aggregate` | Python | Computes every figure, the confidence tags and the outlook. Asks for a model salary estimate only when too few salaries are disclosed. |
+| `write_brief` | LLM plus validator | The LLM writes the prose. Python assembles the brief, so confidence, counts and salary come from the computed stats and never from the draft. |
+
+### State and routing
+
+`ScoutState` is a typed dict. Lists that several nodes write to use reducers, so parallel branches merge instead of overwriting.
+
+| Field | Why it exists |
+|---|---|
+| `request`, `user_id`, `explicit_prefs` | The form input, who is asking, and which preferences the user actually chose (a currency filled in from the country is never saved as a preference). |
+| `clarity`, `qa_log`, `clarify_rounds` | The clarity decision and scores, the questions with their answers (appended), and how many pauses have been used (capped at two). |
+| `plan`, `attempts` | The approved search plan, and how many times the search has been broadened. |
+| `messages` | The tool-calling conversation, with a message reducer. |
+| `api_calls`, `counts`, `pages`, `consumed_tool_calls` | Calls spent against the budget, the API's own total matches per query, pages fetched per query, and which tool results have already been parsed. |
+| `postings`, `duplicates_merged`, `reposts_merged` | Deduplicated postings tagged core, adjacent or excluded, and how many merges were search overlap versus real reposts. |
+| `batch_results` | Skill extraction results from the parallel batches (appended). |
+| `stats`, `brief`, `brief_md`, `notes` | The computed figures, the structured brief, its Markdown, and assumptions and errors (appended) that end up in the run notes. |
+
+Three routing functions are pure and unit-tested. `route_clarity` goes to planning when the request is clear or two rounds are used. `route_tools` keeps calling tools while the last message has calls. `route_enough` broadens when fewer than 25 core postings exist and a retry and budget remain, sends one `Send` per batch of 50 core postings otherwise, and handles the two empty cases.
+
+### How the numbers are computed
+
+- Postings: the same ad returned by two title searches merges by id. A repost merges only if company, title and city match and the descriptions are at least 90% similar. The merge keeps any real salary and the earliest date.
+- Core versus adjacent: a posting whose title contains an approved search title is core by rule. The decision model sees only the remaining titles, and only the title, because description snippets are mostly company boilerplate.
+- Pay: hourly and monthly figures are annualised by magnitude, and salaries the job board marks as its own prediction are excluded. With 8 or more disclosed salaries the brief shows the median and the middle 50%. With 1 to 7 it shows a model estimate anchored on them, and with none a plain estimate. Estimates are labelled and never mixed into computed figures.
+- Confidence: a finding is high from 30 postings, medium from 10, low below that. Pay confidence drops to medium if one employer supplies a quarter or more of the disclosed salaries.
+- Outlook: demand is the API's total matches on a log scale between a quiet and a busy level for the search scope (city 30 to 400, state 100 to 1,200, nationwide 300 to 5,000). Three signals count as heavy hiring: reposts, openings per employer, and the five largest employers' share. "Hard to fill" needs high demand and at least two signals. "Favourable" needs low demand, no signals, an uncut search and at least 25 postings. Everything else is "Competitive", and confidence never rises above medium.
+- Grounding: the LLM's prose is checked against the computed facts, with units. A number followed by `%` must match a percentage in the facts, and one followed by "days" must match a window. A failed check gets one retry with feedback, then a plain template text.
+
+The diagrams are drawn in [`docs/diagrams/architecture.html`](docs/diagrams/architecture.html) with rough.js
+(MIT, vendored) and exported as PNG. More reasoning is in the decision log [`docs/assumptions.md`](docs/assumptions.md)
+and the short [`docs/writeup.md`](docs/writeup.md).
 
 ## Setup
 
@@ -116,6 +149,17 @@ rate limit, cache), routing, both pauses and resume on the same thread, batching
 and the edge cases below.
 
 ## What the live runs taught us (kept in the design)
+
+About the jobs API itself, from a handful of live calls spent on behaviour the documentation did not settle:
+
+* A keyword search matched descriptions as well as titles: only about a quarter of 50 results for "data analyst" were data analyst roles. A title-only search raised that to roughly two thirds or more, with every result containing both words, and lost no relevant ad.
+* There is no OR across titles. The only OR operator also searches descriptions, and one such query returned 740 matches at about 24% relevance. So the agent makes one search per title.
+* Pages are capped at 50 results; asking for 100 silently returns 50.
+* The same ad can appear under a new id with a near-identical description, and sometimes only one copy carries the salary.
+* Pay is rarely stated: 2 to 12% of Indian postings and 26% in the Austin run. None of the 200-plus results was flagged as a predicted salary.
+* Descriptions are cut at exactly 500 characters and contain encoding debris, which the parser cleans.
+
+About the agent:
 
 * **Clef beats its small sibling here:** on a 15-case labelled set the 27B `@cf/cloudflare/clef` got 15/15
   against 14/15 for `clef-flash`, with a much wider gap between "specific" and "generic" roles. It costs
