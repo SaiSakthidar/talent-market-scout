@@ -1,0 +1,31 @@
+# Run the whole app:  cp .env.example .env  (fill in keys)  &&  docker compose up --build
+# Web UI: http://localhost:3000   API docs: http://localhost:8000/docs
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file: .env                      # adzuna_id, adzuna_key, GOOGLE_API_KEY, CLOUDFLARE_* ...
+    environment:
+      JOBS_MODE: ${JOBS_MODE:-live}     # live | record | replay
+      CORS_ORIGINS: http://localhost:3000
+    ports: ["8000:8000"]
+    volumes:
+      - scout-cache:/app/backend/.cache # cached Adzuna responses survive restarts
+      # For JOBS_MODE=replay, mount your own recordings (they are gitignored, so a fresh clone has none):
+      # - ./data/recordings:/app/data/recordings:ro
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    environment:
+      BACKEND_URL: http://backend:8000  # read at runtime by the proxy route
+    ports: ["3000:3000"]
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  scout-cache:

@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+!.env.example
+.impeccable
+.superpowers
+**/node_modules
+**/.next
+**/.venv
+**/__pycache__
+**/.pytest_cache
+backend/.cache
+data
+*.pdf
