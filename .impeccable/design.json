@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T18:00:00Z",
+  "title": "Design System: Talent Market Scout",
+  "extensions": {
+    "colorMeta": {
+      "navy": {
+        "role": "primary",
+        "displayName": "Marine Navy",
+        "canonical": "#0e2740",
+        "tonalRamp": [
+          "#071624",
+          "#0e2740",
+          "#173a5c",
+          "#264d73",
+          "#4f7298",
+          "#8aa5c0",
+          "#c3d3e2",
+          "#e9eff3"
+        ]
+      },
+      "observation-blue": {
+        "role": "primary",
+        "displayName": "Observation Blue",
+        "canonical": "#1f6fb2",
+        "tonalRamp": [
+          "#0d3556",
+          "#175a93",
+          "#1f6fb2",
+          "#4a8cc4",
+          "#79aad4",
+          "#a9c8e3",
+          "#cfe0ef",
+          "#e4eef7"
+        ]
+      },
+      "level-1-favourable": {
+        "role": "secondary",
+        "displayName": "Favourable Teal",
+        "canonical": "#1a7a6a",
+        "tonalRamp": [
+          "#0b3a32",
+          "#115a4e",
+          "#1a7a6a",
+          "#3d9686",
+          "#6bb2a5",
+          "#9acac1",
+          "#c4e0da",
+          "#e1f1ee"
+        ]
+      },
+      "level-2-competitive": {
+        "role": "secondary",
+        "displayName": "Competitive Amber",
+        "canonical": "#e1761c",
+        "tonalRamp": [
+          "#6e3304",
+          "#8a4a0a",
+          "#b85f12",
+          "#e1761c",
+          "#eb9a56",
+          "#f2bc8d",
+          "#f8d9bd",
+          "#fbeadb"
+        ]
+      },
+      "level-3-hard-to-fill": {
+        "role": "secondary",
+        "displayName": "Hard-to-Fill Red",
+        "canonical": "#b8322a",
+        "tonalRamp": [
+          "#5a1511",
+          "#7e211c",
+          "#b8322a",
+          "#c9564f",
+          "#d97f79",
+          "#e5a8a4",
+          "#f0cbc8",
+          "#f7e3e1"
+        ]
+      },
+      "fog": {
+        "role": "neutral",
+        "displayName": "Fog",
+        "canonical": "#e9eff3",
+        "tonalRamp": [
+          "#3a4650",
+          "#566d82",
+          "#7f96aa",
+          "#9db0c0",
+          "#cfd9e0",
+          "#dde5eb",
+          "#e9eff3",
+          "#f3f6f8"
+        ]
+      },
+      "night-paper": {
+        "role": "neutral",
+        "displayName": "Night Paper",
+        "canonical": "#112336",
+        "tonalRamp": [
+          "#081827",
+          "#0b1622",
+          "#101f2f",
+          "#112336",
+          "#1b3248",
+          "#26415a",
+          "#4a6883",
+          "#94a9bc"
+        ]
+      },
+      "night-blue": {
+        "role": "primary",
+        "displayName": "Night Blue",
+        "canonical": "#6cb2ef",
+        "tonalRamp": [
+          "#163350",
+          "#2a78bf",
+          "#3787d1",
+          "#6cb2ef",
+          "#8ec6f6",
+          "#b6dbf8",
+          "#d7e5f1",
+          "#e7eef5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title-lg": {
+        "displayName": "Masthead title",
+        "purpose": "Brief headline on the navy masthead."
+      },
+      "headline": {
+        "displayName": "Stage headline",
+        "purpose": "App stage h1."
+      },
+      "title": {
+        "displayName": "Section title",
+        "purpose": "Brief section headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose, 15px Hanken Grotesk."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Every measurement, count, money value in Spline Sans Mono, tabular."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Mono micro-labels, meters, stamp lines."
+      }
+    },
+    "shadows": [
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 3px var(--focus-ring)",
+        "purpose": "Input and select focus; rgb(31 111 178 / 0.25) light, rgb(108 178 239 / 0.35) dark."
+      },
+      {
+        "name": "sheet-ring-dark",
+        "value": "0 0 0 1px var(--rule)",
+        "purpose": "Dark theme only: 1px ring around the brief sheet in place of a light edge."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "State transitions at 0.16s; log entry 0.22s; reduced-motion collapses all to 0.001ms."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "aside-drop",
+        "value": "1180px"
+      },
+      {
+        "name": "single-column",
+        "value": "820px (screen only: stacked findings rows, grid docbar with PDF first, sticky intake footer)"
+      },
+      {
+        "name": "print",
+        "value": "@page A4, margin 10mm 11mm; exactly two pages"
+      }
+    ],
+    "themes": {
+      "mechanism": "data-theme on <html>; dark values live in @media screen { :root[data-theme=\"dark\"] } so print is always light",
+      "default": "prefers-color-scheme on first visit; toggle in the top bar persists to localStorage key scout-theme; a saved choice beats the system setting; inline script in layout.tsx sets it before paint",
+      "dark": {
+        "navy": "#081827",
+        "fog": "#0b1622",
+        "fog-2": "#101f2f",
+        "paper": "#112336",
+        "rule": "#26415a",
+        "rule-2": "#1b3248",
+        "ink": "#e7eef5",
+        "ink-2": "#b0c3d4",
+        "ink-3": "#94a9bc",
+        "blue": "#6cb2ef",
+        "blue-d": "#8ec6f6",
+        "blue-tint": "#163350",
+        "action": "#2a78bf",
+        "action-hover": "#3787d1",
+        "on-action": "#ffffff",
+        "strong": "#d7e5f1",
+        "on-strong": "#0b1622",
+        "bar": "#6fb0e6",
+        "track": "#1b3248",
+        "est-stripe": "#3d86c2",
+        "control": "#4a6883",
+        "control-2": "#5d7b96",
+        "control-hover": "#8fb2d1",
+        "placeholder": "#86a0b6",
+        "chip-border": "#2c5883",
+        "est-fg": "#f5b97d",
+        "warn-border": "#7d4d1e",
+        "err-border": "#80403b",
+        "lvl-1-tint": "#10302b",
+        "lvl-2-tint": "#3b260f",
+        "lvl-3-tint": "#3d1c1a",
+        "ok": "#4fc7ab",
+        "err": "#ff948b",
+        "iso": "#ffffff",
+        "focus-ring": "rgb(108 178 239 / 0.35)",
+        "selection": "rgb(108 178 239 / 0.3)",
+        "docbar": "rgb(11 22 34 / 0.96)",
+        "topbar-line": "#1f3a55"
+      },
+      "unchanged": "--lvl-1, --lvl-2, --lvl-3 (warning levels) are identical in both themes",
+      "audit": "All text elements at every stage pass WCAG AA in both themes"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action per stage (Run scan, Approve).",
+      "html": "<button class=\"ds-btn-primary\">Run scan</button>",
+      "css": ".ds-btn-primary{height:42px;padding:0 20px;border:1px solid transparent;border-radius:5px;background:#1f6fb2;color:#fff;font:600 15px 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;transition:background .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1)}.ds-btn-primary:hover{background:#175a93}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:2px solid #1f6fb2;outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Supporting actions such as Print or Edit.",
+      "html": "<button class=\"ds-btn-secondary\">Edit plan</button>",
+      "css": ".ds-btn-secondary{height:42px;padding:0 20px;border:1px solid #9db0c0;border-radius:5px;background:#fff;color:#0e2740;font:600 15px 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;transition:background .16s,border-color .16s}.ds-btn-secondary:hover{border-color:#0e2740;background:#f3f6f8}.ds-btn-secondary:focus-visible{outline:2px solid #1f6fb2;outline-offset:2px}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "42px field with blue halo on focus.",
+      "html": "<input class=\"ds-input\" placeholder=\"e.g. Data Engineer\">",
+      "css": ".ds-input{height:42px;width:100%;padding:0 12px;border:1px solid #9db0c0;border-radius:5px;background:#fff;color:#0e2740;font:400 15px 'Hanken Grotesk',system-ui,sans-serif;transition:border-color .16s,box-shadow .16s}.ds-input::placeholder{color:#6a8095}.ds-input:hover{border-color:#264d73}.ds-input:focus-visible{outline:none;border-color:#1f6fb2;box-shadow:0 0 0 3px rgb(31 111 178/.25)}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "chip",
+      "refersTo": "input",
+      "description": "Joined single-choice options; checked option fills navy.",
+      "html": "<div class=\"ds-seg\"><span>Any</span><span class=\"on\">Remote</span><span>On-site</span></div>",
+      "css": ".ds-seg{display:inline-flex;border:1px solid #9db0c0;border-radius:5px;overflow:hidden;background:#fff;font:400 14px 'Hanken Grotesk',system-ui,sans-serif}.ds-seg span{padding:0 14px;height:40px;line-height:40px;border-right:1px solid #cfd9e0}.ds-seg span:last-child{border-right:0}.ds-seg span:hover{background:#f3f6f8}.ds-seg .on{background:#0e2740;color:#fff;font-weight:600}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Mono tag for figure-like items; plain-language chips use Hanken.",
+      "html": "<span class=\"ds-chip\">n=42</span> <span class=\"ds-chip plain\">data engineer</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid #cfd9e0;border-radius:4px;background:#e9eff3;color:#0e2740;font:500 13.5px 'Spline Sans Mono',ui-monospace,monospace}.ds-chip.plain{background:#e4eef7;border-color:#bcd3e8;color:#0e2740;font:500 14px 'Hanken Grotesk',system-ui,sans-serif}"
+    },
+    {
+      "name": "Scan Cycle Step",
+      "kind": "nav",
+      "refersTo": "topbar",
+      "description": "Rail step: numbered mark on a 2px connector; active, waiting and done states.",
+      "html": "<div class=\"ds-step\"><span class=\"ds-mark\">2</span><span class=\"ds-name\">Plan</span></div>",
+      "css": ".ds-step{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:center;font:600 15px 'Hanken Grotesk',system-ui,sans-serif;color:#0e2740}.ds-mark{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid #1f6fb2;background:#fff;color:#175a93;font:500 12px 'Spline Sans Mono',ui-monospace,monospace}"
+    },
+    {
+      "name": "Warning Band (Competitive)",
+      "kind": "custom",
+      "refersTo": "warning-band-head-competitive",
+      "description": "Signature: outlook word, bar count and colour, with one-line reason.",
+      "html": "<div class=\"ds-band\"><div class=\"ds-band-head\"><span class=\"ds-band-title\"><small>OUTLOOK</small>Competitive</span><span class=\"ds-bars\"><s></s><s></s><s class=\"off\"></s></span></div><div class=\"ds-band-body\">Demand is steady, pay disclosure is thin. Candidate supply is not measured.</div></div>",
+      "css": ".ds-band{border:2px solid #e1761c;border-radius:6px;overflow:hidden;background:#fff;font:400 14.5px 'Hanken Grotesk',system-ui,sans-serif;color:#0e2740}.ds-band-head{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;background:#e1761c;color:#0e2740}.ds-band-title{font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:15px}.ds-band-title small{font:500 12px 'Spline Sans Mono',ui-monospace,monospace;letter-spacing:.1em;opacity:.85;margin-right:10px}.ds-bars{display:inline-flex;gap:4px;align-items:flex-end}.ds-bars s{display:block;width:20px;background:currentColor;border-radius:1px;text-decoration:none}.ds-bars s:nth-child(1){height:12px}.ds-bars s:nth-child(2){height:16px}.ds-bars s:nth-child(3){height:20px}.ds-bars s.off{background:transparent;box-shadow:inset 0 0 0 2px currentColor;opacity:.8}.ds-band-body{padding:14px 16px 15px}"
+    },
+    {
+      "name": "Estimate Basis Tag",
+      "kind": "custom",
+      "refersTo": "basis-estimate",
+      "description": "Amber tag that visibly labels model-knowledge figures.",
+      "html": "<span class=\"ds-basis\">Estimated, model knowledge, not from postings</span>",
+      "css": ".ds-basis{display:inline-flex;align-items:center;padding:5px 10px;border-radius:4px;background:#fbeadb;color:#8a4a0a;font:600 13.5px 'Hanken Grotesk',system-ui,sans-serif}"
+    },
+    {
+      "name": "Confidence Meter",
+      "kind": "custom",
+      "refersTo": "chip",
+      "description": "Three rising ticks plus mono label; filled navy for Low/Medium/High.",
+      "html": "<span class=\"ds-meter\"><b><i class=\"f\"></i><i class=\"f\"></i><i></i></b>Medium</span>",
+      "css": ".ds-meter{display:inline-flex;align-items:center;gap:7px;font:500 12.5px 'Spline Sans Mono',ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:#455c72}.ds-meter b{display:inline-flex;gap:2px;align-items:flex-end}.ds-meter i{display:block;width:4px;background:#cfd9e0;border-radius:1px}.ds-meter i:nth-child(1){height:6px}.ds-meter i:nth-child(2){height:10px}.ds-meter i:nth-child(3){height:14px}.ds-meter i.f{background:#0e2740}"
+    },
+    {
+      "name": "Skills Bar",
+      "kind": "custom",
+      "refersTo": "chip",
+      "description": "Bar scaled relative to the top skill, with mono count and share.",
+      "html": "<div class=\"ds-bar\"><span>Python</span><span class=\"b\"><i style=\"width:100%\"></i></span><span class=\"n\">31 \u00b7 22%</span></div>",
+      "css": ".ds-bar{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;padding:5px 0;font:400 14px 'Hanken Grotesk',system-ui,sans-serif;color:#0e2740}.ds-bar .b{height:12px;background:#e9eff3;border-radius:2px;overflow:hidden}.ds-bar .b i{display:block;height:100%;background:#264d73;border-radius:2px}.ds-bar .n{font:500 14px 'Spline Sans Mono',ui-monospace,monospace;text-align:right}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Forecast Desk",
+    "overview": "The market brief is issued like a weather-service bulletin. Observations are counted, the outlook is issued at a named warning level, and uncertainty is stated beside the figure it qualifies. The shell is a marine-navy bar over a fog-blue ground, and every working surface is a white instrument card with a hairline blue-grey rule. Colour is reserved for action (blue) and warning level (teal, amber, red). Figures are set in Spline Sans Mono, tabular and right-aligned; plain-language chips are Hanken; isobar contours appear on the brief masthead and as a low-contrast ink field behind the stages and intake aside. The system must survive print as an exactly two-page A4 client PDF. On screen a second theme, the night desk, keeps the same structure and roles on a darker palette (navy shell darker than the fog ground, paper surfaces lighter); print is always light. The on-screen brief speaks in plain language: no job-board call counts, page caps, model probabilities, scores or query internals in the UI; those live only in the Markdown and JSON downloads.",
+    "keyCharacteristics": [
+      "Navy top bar, mono micro-labels, bar-count warning band: recognisable with the content removed.",
+      "Two themes, light and dark, switched by data-theme on <html>; print is always light. Flat surfaces separated by 1px rules, no shadows at rest.",
+      "Mono tabular figures, right-aligned, always beside their n.",
+      "Estimates are visibly labelled, never styled like measured values.",
+      "Colour never carries state alone: the warning level is word plus bar count plus colour."
+    ],
+    "rules": [
+      {
+        "name": "The Warning Colour Rule",
+        "body": "Teal, amber and red mean outlook level or state and nothing else. They never decorate, never fill a chart series, and never appear without a word. Holds in both themes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Redundant Level Rule",
+        "body": "A level is always word plus bar count (1, 2 or 3 bars) plus colour. Remove the colour and the band must still read.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Action Blue Rule",
+        "body": "Observation Blue is the only action colour; the amber tint and teal tint are never used for buttons.",
+        "section": "colors"
+      },
+      {
+        "name": "The Role Token Rule",
+        "body": "Colour in components comes from a semantic role (--action, --bar, --control, ...), never a raw hex, so both themes stay in step. A new surface needs a light and a dark value for every role it uses.",
+        "section": "colors"
+      },
+      {
+        "name": "The Night Layering Rule",
+        "body": "In dark the shell is darker than the ground and paper surfaces are lighter than the ground. Never invert the stack, and never recolour the warning levels for dark.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Figure Rule",
+        "body": "Every numeral that is a measurement, count, money value or time is set in Spline Sans Mono with tabular numerals and aligned right in tables. Prose numerals stay in Hanken, and plain-language chips and values (titles, skills) are Hanken, not mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Surfaces carry no shadow. A shadow appears only as a focus indication.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do label every model-sourced figure or paragraph \"model knowledge, not from postings\", with the amber basis treatment and a hatched range; measured values use the plain blue treatment.",
+      "Do put the posting count (n) next to every figure and confidence tag.",
+      "Do issue outlook as word plus bar count plus colour, using #1a7a6a, #e1761c, #b8322a only.",
+      "Do keep the print layout intact: hide topbar, rail, aside and docbar, fit the brief to exactly two A4 pages, force colours with print-color-adjust: exact, and avoid breaks inside bands, table rows, ranges, bars and facts.",
+      "Do keep responsive rules inside @media screen so print keeps its two-column layouts.",
+      "Do scale bars against the top item and say so in a note beside the chart.",
+      "Do define every new colour as a role token with both a light and a dark value, and put dark values only inside @media screen.",
+      "Do keep the on-screen brief in plain language; technical run detail (call counts, page caps, probabilities, scores, query internals) belongs only in the Markdown and JSON downloads.",
+      "Do honour prefers-reduced-motion."
+    ],
+    "donts": [
+      "Don't use a generic dark SaaS KPI dashboard look or a cream editorial-report look; the night desk keeps the bulletin structure.",
+      "Don't show job-board call counts, page caps, model probabilities, scores or query internals anywhere in the UI.",
+      "Don't let print inherit dark: no dark values outside @media screen.",
+      "Don't use teal, amber or red for decoration, or let colour alone signal state.",
+      "Don't add resting shadows, pill radii or gradients; the only gradient is the loading shimmer and the estimate hatching.",
+      "Don't draw isobars at higher contrast than the 10 to 18% ink field, or anywhere but the masthead and the stage and aside backgrounds; hide the field below 820px and in print.",
+      "Don't show unknown quota or invented numbers; absence is stated.",
+      "Don't put eyebrow or kicker labels above headings. The \"Scan cycle\" rail heading is a functional nav label, not a kicker, and is not a pattern to copy.",
+      "Don't set plain-language text (titles, skills, suggested title) in mono."
+    ]
+  }
+}
