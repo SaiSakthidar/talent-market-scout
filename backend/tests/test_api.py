@@ -75,6 +75,18 @@ def test_blank_or_oversized_input_is_rejected(client):
     assert client.post("/api/runs", json={"request": {"role": "Nurse", "country": "zz"}}).status_code == 422
 
 
-def test_samples_endpoint_lists_committed_briefs(client):
-    ids = {s["id"] for s in client.get("/api/samples").json()}
-    assert {"data-analyst-bangalore", "engineer-texas"} <= ids
+def test_samples_endpoint_lists_the_briefs_in_the_samples_folder(client, tmp_path, monkeypatch):
+    (tmp_path / "demo-run").mkdir()
+    (tmp_path / "demo-run" / "brief.json").write_text('{"role": "Data Analyst"}')
+    (tmp_path / "demo-run" / "brief.md").write_text("# Brief")
+    (tmp_path / "not-a-run").mkdir()  # folders without a brief are ignored
+    monkeypatch.setattr(api, "SAMPLES_DIR", tmp_path)
+    api._samples.cache_clear()
+    try:
+        got = client.get("/api/samples").json()
+        assert [x["id"] for x in got] == ["demo-run"] and got[0]["markdown"] == "# Brief"
+        monkeypatch.setattr(api, "SAMPLES_DIR", tmp_path / "missing")
+        api._samples.cache_clear()
+        assert client.get("/api/samples").json() == []  # no samples folder is fine
+    finally:
+        api._samples.cache_clear()
