@@ -1,0 +1,17 @@
+[
+  {"role": "Data Analyst", "country": "in", "region": "Bangalore", "expected": "clear"},
+  {"role": "Engineer", "country": "us", "region": "Texas", "expected": "unclear"},
+  {"role": "Nurse", "country": "gb", "region": "London", "expected": "clear"},
+  {"role": "Manager", "country": "us", "region": "New York", "expected": "unclear"},
+  {"role": "Developer", "country": "in", "region": "", "expected": "unclear"},
+  {"role": "Business Analyst", "country": "in", "region": "Bangalore", "expected": "clear"},
+  {"role": "Accountant", "country": "au", "region": "Sydney", "expected": "clear"},
+  {"role": "Consultant", "country": "de", "region": "Berlin", "expected": "unclear"},
+  {"role": "Data Scientist", "country": "us", "region": "Seattle", "expected": "clear"},
+  {"role": "Technician", "country": "ca", "region": "Ontario", "expected": "unclear"},
+  {"role": "Software Engineer", "country": "us", "region": "Austin", "expected": "clear"},
+  {"role": "Civil Engineer", "country": "in", "region": "Pune", "expected": "clear"},
+  {"role": "Analyst", "country": "gb", "region": "Manchester", "expected": "unclear"},
+  {"role": "Registered Nurse", "country": "us", "region": "California", "expected": "unclear"},
+  {"role": "Python Developer", "country": "in", "region": "Hyderabad", "expected": "clear"}
+]

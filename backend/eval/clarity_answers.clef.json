@@ -1,0 +1,561 @@
+{
+ "Data Analyst|in|Bangalore": {
+  "role_family": {
+   "type": "choice",
+   "choice": "data_analytics",
+   "probabilities": {
+    "software_engineering": 0.0024,
+    "data_analytics": 0.9768,
+    "civil_engineering": 0.0008,
+    "mechanical_engineering": 0.0008,
+    "electrical_electronics": 0.0007,
+    "business_analysis": 0.0097,
+    "finance_accounting": 0.0012,
+    "sales_marketing": 0.0008,
+    "healthcare_clinical": 0.0008,
+    "operations_logistics": 0.0009,
+    "hr_people": 0.0007,
+    "design_creative": 0.0013,
+    "customer_support": 0.0006,
+    "other": 0.0025
+   },
+   "confidence": 0.9507
+  },
+  "role_specific": {
+   "type": "noul",
+   "noul": 0.9639
+  },
+  "region_scope": {
+   "type": "choice",
+   "choice": "city",
+   "probabilities": {
+    "city": 0.8136,
+    "metro": 0.1208,
+    "state": 0.0511,
+    "country": 0.0145
+   },
+   "confidence": 0.5725
+  }
+ },
+ "Engineer|us|Texas": {
+  "role_family": {
+   "type": "choice",
+   "choice": "other",
+   "probabilities": {
+    "software_engineering": 0.1744,
+    "data_analytics": 0.0186,
+    "civil_engineering": 0.0789,
+    "mechanical_engineering": 0.0688,
+    "electrical_electronics": 0.0263,
+    "business_analysis": 0.006,
+    "finance_accounting": 0.0016,
+    "sales_marketing": 0.0014,
+    "healthcare_clinical": 0.002,
+    "operations_logistics": 0.0034,
+    "hr_people": 0.0012,
+    "design_creative": 0.0044,
+    "customer_support": 0.0011,
+    "other": 0.6119
+   },
+   "confidence": 0.3721
+  },
+  "role_specific": {
+   "type": "noul",
+   "noul": 0.0623
+  },
+  "region_scope": {
+   "type": "choice",
+   "choice": "state",
+   "probabilities": {
+    "city": 0.0098,
+    "metro": 0.013,
+    "state": 0.9594,
+    "country": 0.0178
+   },
+   "confidence": 0.8947
+  }
+ },
+ "Nurse|gb|London": {
+  "role_family": {
+   "type": "choice",
+   "choice": "healthcare_clinical",
+   "probabilities": {
+    "software_engineering": 0.0017,
+    "data_analytics": 0.0019,
+    "civil_engineering": 0.0024,
+    "mechanical_engineering": 0.0018,
+    "electrical_electronics": 0.0014,
+    "business_analysis": 0.0015,
+    "finance_accounting": 0.0016,
+    "sales_marketing": 0.0013,
+    "healthcare_clinical": 0.9732,
+    "operations_logistics": 0.0016,
+    "hr_people": 0.0017,
+    "design_creative": 0.0024,
+    "customer_support": 0.002,
+    "other": 0.0055
+   },
+   "confidence": 0.9432
+  },
+  "role_specific": {
+   "type": "noul",
+   "noul": 0.9651
+  },
+  "region_scope": {
+   "type": "choice",
+   "choice": "city",
+   "probabilities": {
+    "city": 0.8716,
+    "metro": 0.0956,
+    "state": 0.0179,
+    "country": 0.0149
+   },
+   "confidence": 0.6924
+  }
+ },
+ "Manager|us|New York": {
+  "role_family": {
+   "type": "choice",
+   "choice": "other",
+   "probabilities": {
+    "software_engineering": 0.0199,
+    "data_analytics": 0.0089,
+    "civil_engineering": 0.0064,
+    "mechanical_engineering": 0.0071,
+    "electrical_electronics": 0.0037,
+    "business_analysis": 0.0183,
+    "finance_accounting": 0.0122,
+    "sales_marketing": 0.0175,
+    "healthcare_clinical": 0.0039,
+    "operations_logistics": 0.0263,
+    "hr_people": 0.0182,
+    "design_creative": 0.0056,
+    "customer_support": 0.0049,
+    "other": 0.8471
+   },
+   "confidence": 0.6985
+  },
+  "role_specific": {
+   "type": "noul",
+   "noul": 0.0247
+  },
+  "region_scope": {
+   "type": "choice",
+   "choice": "state",
+   "probabilities": {
+    "city": 0.2755,
+    "metro": 0.0842,
+    "state": 0.6204,
+    "country": 0.0199
+   },
+   "confidence": 0.291
+  }
+ },
+ "Developer|in|": {
+  "role_family": {
+   "type": "choice",
+   "choice": "software_engineering",
+   "probabilities": {
+    "software_engineering": 0.87,
+    "data_analytics": 0.0089,
+    "civil_engineering": 0.0061,
+    "mechanical_engineering": 0.0036,
+    "electrical_electronics": 0.0061,
+    "business_analysis": 0.0042,
+    "finance_accounting": 0.0016,
+    "sales_marketing": 0.0019,
+    "healthcare_clinical": 0.0015,
+    "operations_logistics": 0.0014,
+    "hr_people": 0.0013,
+    "design_creative": 0.0078,
+    "customer_support": 0.0015,
+    "other": 0.0841
+   },
+   "confidence": 0.7461
+  },
+  "role_specific": {
+   "type": "noul",
+   "noul": 0.1436
+  }
+ },
+ "Business Analyst|in|Bangalore": {
+  "role_family": {
+   "type": "choice",
+   "choice": "business_analysis",
+   "probabilities": {
+    "software_engineering": 0.0039,
+    "data_analytics": 0.0239,
+    "civil_engineering": 0.0021,
+    "mechanical_engineering": 0.0016,
+    "electrical_electronics": 0.0013,
+    "business_analysis": 0.9432,
+    "finance_accounting": 0.0039,
+    "sales_marketing": 0.0036,
+    "healthcare_clinical": 0.0013,
+    "operations_logistics": 0.0027,
+    "hr_people": 0.0013,
+    "design_creative": 0.0022,
+    "customer_support": 0.0015,
+    "other": 0.0075
+   },
+   "confidence": 0.8818
+  },
+  "role_specific": {
+   "type": "noul",
+   "noul": 0.9122
+  },
+  "region_scope": {
+   "type": "choice",
+   "choice": "city",
+   "probabilities": {
+    "city": 0.7846,
+    "metro": 0.1502,
+    "state": 0.0541,
+    "country": 0.0111
+   },
+   "confidence": 0.5216
+  }
+ },
+ "Accountant|au|Sydney": {
+  "role_family": {
+   "type": "choice",
+   "choice": "finance_accounting",
+   "probabilities": {
+    "software_engineering": 0.0014,
+    "data_analytics": 0.0026,
+    "civil_engineering": 0.0015,
+    "mechanical_engineering": 0.0014,
+    "electrical_electronics": 0.0012,
+    "business_analysis": 0.0038,
+    "finance_accounting": 0.976,
+    "sales_marketing": 0.0012,
+    "healthcare_clinical": 0.0013,
+    "operations_logistics": 0.0014,
+    "hr_people": 0.0011,
+    "design_creative": 0.0016,
+    "customer_support": 0.001,
+    "other": 0.0045
+   },
+   "confidence": 0.9489
+  },
+  "role_specific": {
+   "type": "noul",
+   "noul": 0.9551
+  },
+  "region_scope": {
+   "type": "choice",
+   "choice": "city",
+   "probabilities": {
+    "city": 0.751,
+    "metro": 0.1755,
+    "state": 0.057,
+    "country": 0.0165
+   },
+   "confidence": 0.4644
+  }
+ },
+ "Consultant|de|Berlin": {
+  "role_family": {
+   "type": "choice",
+   "choice": "other",
+   "probabilities": {
+    "software_engineering": 0.0096,
+    "data_analytics": 0.008,
+    "civil_engineering": 0.0039,
+    "mechanical_engineering": 0.0044,
+    "electrical_electronics": 0.0029,
+    "business_analysis": 0.0598,
+    "finance_accounting": 0.009,
+    "sales_marketing": 0.0077,
+    "healthcare_clinical": 0.0024,
+    "operations_logistics": 0.005,
+    "hr_people": 0.0047,
+    "design_creative": 0.0052,
+    "customer_support": 0.0031,
+    "other": 0.8743
+   },
+   "confidence": 0.7506
+  },
+  "role_specific": {
+   "type": "noul",
+   "noul": 0.0686
+  },
+  "region_scope": {
+   "type": "choice",
+   "choice": "city",
+   "probabilities": {
+    "city": 0.8403,
+    "metro": 0.1122,
+    "state": 0.0301,
+    "country": 0.0174
+   },
+   "confidence": 0.6265
+  }
+ },
+ "Data Scientist|us|Seattle": {
+  "role_family": {
+   "type": "choice",
+   "choice": "data_analytics",
+   "probabilities": {
+    "software_engineering": 0.0067,
+    "data_analytics": 0.9712,
+    "civil_engineering": 0.0016,
+    "mechanical_engineering": 0.0014,
+    "electrical_electronics": 0.0014,
+    "business_analysis": 0.0034,
+    "finance_accounting": 0.0015,
+    "sales_marketing": 0.0013,
+    "healthcare_clinical": 0.0014,
+    "operations_logistics": 0.0013,
+    "hr_people": 0.0011,
+    "design_creative": 0.0021,
+    "customer_support": 0.0011,
+    "other": 0.0045
+   },
+   "confidence": 0.939
+  },
+  "role_specific": {
+   "type": "noul",
+   "noul": 0.9757
+  },
+  "region_scope": {
+   "type": "choice",
+   "choice": "city",
+   "probabilities": {
+    "city": 0.8469,
+    "metro": 0.1035,
+    "state": 0.0358,
+    "country": 0.0138
+   },
+   "confidence": 0.6393
+  }
+ },
+ "Technician|ca|Ontario": {
+  "role_family": {
+   "type": "choice",
+   "choice": "other",
+   "probabilities": {
+    "software_engineering": 0.028,
+    "data_analytics": 0.0079,
+    "civil_engineering": 0.0186,
+    "mechanical_engineering": 0.0562,
+    "electrical_electronics": 0.0518,
+    "business_analysis": 0.0063,
+    "finance_accounting": 0.0032,
+    "sales_marketing": 0.0025,
+    "healthcare_clinical": 0.2238,
+    "operations_logistics": 0.0177,
+    "hr_people": 0.0027,
+    "design_creative": 0.0074,
+    "customer_support": 0.0161,
+    "other": 0.5578
+   },
+   "confidence": 0.3204
+  },
+  "role_specific": {
+   "type": "noul",
+   "noul": 0.1307
+  },
+  "region_scope": {
+   "type": "choice",
+   "choice": "state",
+   "probabilities": {
+    "city": 0.0127,
+    "metro": 0.0144,
+    "state": 0.9594,
+    "country": 0.0135
+   },
+   "confidence": 0.8948
+  }
+ },
+ "Software Engineer|us|Austin": {
+  "role_family": {
+   "type": "choice",
+   "choice": "software_engineering",
+   "probabilities": {
+    "software_engineering": 0.9234,
+    "data_analytics": 0.0093,
+    "civil_engineering": 0.0063,
+    "mechanical_engineering": 0.0041,
+    "electrical_electronics": 0.0045,
+    "business_analysis": 0.004,
+    "finance_accounting": 0.002,
+    "sales_marketing": 0.0017,
+    "healthcare_clinical": 0.0019,
+    "operations_logistics": 0.0015,
+    "hr_people": 0.0014,
+    "design_creative": 0.0042,
+    "customer_support": 0.0014,
+    "other": 0.0343
+   },
+   "confidence": 0.8427
+  },
+  "role_specific": {
+   "type": "noul",
+   "noul": 0.7481
+  },
+  "region_scope": {
+   "type": "choice",
+   "choice": "city",
+   "probabilities": {
+    "city": 0.8433,
+    "metro": 0.1074,
+    "state": 0.0348,
+    "country": 0.0145
+   },
+   "confidence": 0.6321
+  }
+ },
+ "Civil Engineer|in|Pune": {
+  "role_family": {
+   "type": "choice",
+   "choice": "civil_engineering",
+   "probabilities": {
+    "software_engineering": 0.0027,
+    "data_analytics": 0.0029,
+    "civil_engineering": 0.965,
+    "mechanical_engineering": 0.0065,
+    "electrical_electronics": 0.0028,
+    "business_analysis": 0.0027,
+    "finance_accounting": 0.0016,
+    "sales_marketing": 0.0013,
+    "healthcare_clinical": 0.0015,
+    "operations_logistics": 0.0024,
+    "hr_people": 0.0011,
+    "design_creative": 0.0024,
+    "customer_support": 0.0011,
+    "other": 0.006
+   },
+   "confidence": 0.9262
+  },
+  "role_specific": {
+   "type": "noul",
+   "noul": 0.9659
+  },
+  "region_scope": {
+   "type": "choice",
+   "choice": "city",
+   "probabilities": {
+    "city": 0.8334,
+    "metro": 0.0978,
+    "state": 0.0569,
+    "country": 0.0119
+   },
+   "confidence": 0.6099
+  }
+ },
+ "Analyst|gb|Manchester": {
+  "role_family": {
+   "type": "choice",
+   "choice": "data_analytics",
+   "probabilities": {
+    "software_engineering": 0.0094,
+    "data_analytics": 0.3611,
+    "civil_engineering": 0.0028,
+    "mechanical_engineering": 0.0019,
+    "electrical_electronics": 0.0016,
+    "business_analysis": 0.287,
+    "finance_accounting": 0.0229,
+    "sales_marketing": 0.0032,
+    "healthcare_clinical": 0.0018,
+    "operations_logistics": 0.004,
+    "hr_people": 0.0023,
+    "design_creative": 0.0036,
+    "customer_support": 0.0023,
+    "other": 0.2961
+   },
+   "confidence": 0.2474
+  },
+  "role_specific": {
+   "type": "noul",
+   "noul": 0.1258
+  },
+  "region_scope": {
+   "type": "choice",
+   "choice": "city",
+   "probabilities": {
+    "city": 0.8221,
+    "metro": 0.1334,
+    "state": 0.0301,
+    "country": 0.0144
+   },
+   "confidence": 0.5931
+  }
+ },
+ "Registered Nurse|us|California": {
+  "role_family": {
+   "type": "choice",
+   "choice": "healthcare_clinical",
+   "probabilities": {
+    "software_engineering": 0.0018,
+    "data_analytics": 0.0021,
+    "civil_engineering": 0.0023,
+    "mechanical_engineering": 0.0021,
+    "electrical_electronics": 0.0019,
+    "business_analysis": 0.0015,
+    "finance_accounting": 0.0018,
+    "sales_marketing": 0.0015,
+    "healthcare_clinical": 0.9724,
+    "operations_logistics": 0.0017,
+    "hr_people": 0.0017,
+    "design_creative": 0.0027,
+    "customer_support": 0.0017,
+    "other": 0.0048
+   },
+   "confidence": 0.9415
+  },
+  "role_specific": {
+   "type": "noul",
+   "noul": 0.9711
+  },
+  "region_scope": {
+   "type": "choice",
+   "choice": "state",
+   "probabilities": {
+    "city": 0.0095,
+    "metro": 0.0137,
+    "state": 0.9561,
+    "country": 0.0207
+   },
+   "confidence": 0.8865
+  }
+ },
+ "Python Developer|in|Hyderabad": {
+  "role_family": {
+   "type": "choice",
+   "choice": "software_engineering",
+   "probabilities": {
+    "software_engineering": 0.9152,
+    "data_analytics": 0.0187,
+    "civil_engineering": 0.0054,
+    "mechanical_engineering": 0.0045,
+    "electrical_electronics": 0.0047,
+    "business_analysis": 0.0065,
+    "finance_accounting": 0.004,
+    "sales_marketing": 0.0041,
+    "healthcare_clinical": 0.0037,
+    "operations_logistics": 0.0034,
+    "hr_people": 0.003,
+    "design_creative": 0.0057,
+    "customer_support": 0.0032,
+    "other": 0.0179
+   },
+   "confidence": 0.8261
+  },
+  "role_specific": {
+   "type": "noul",
+   "noul": 0.9837
+  },
+  "region_scope": {
+   "type": "choice",
+   "choice": "city",
+   "probabilities": {
+    "city": 0.8063,
+    "metro": 0.0924,
+    "state": 0.0857,
+    "country": 0.0156
+   },
+   "confidence": 0.5549
+  }
+ }
+}
