@@ -1,0 +1,510 @@
+{
+  "role": "Software Engineer",
+  "location": "United Kingdom",
+  "summary": "There are 259 core postings for Software Engineer roles in the United Kingdom. These opportunities are distributed across 188 distinct employers.",
+  "insights": [
+    {
+      "statement": "There are 286 demand postings for this role when including adjacent positions.",
+      "category": "demand",
+      "confidence": "high",
+      "n_postings": 259,
+      "evidence_ids": [
+        "6003779286",
+        "6003668839",
+        "6003668535",
+        "6003660525",
+        "6003660424"
+      ]
+    },
+    {
+      "statement": "Pay information is disclosed in 92 core postings, representing a 36% disclosure rate.",
+      "category": "pay",
+      "confidence": "high",
+      "n_postings": 92,
+      "evidence_ids": [
+        "6003779286",
+        "6003668839",
+        "6003668535",
+        "6003660525",
+        "6003660424"
+      ]
+    },
+    {
+      "statement": "The median salary for these roles is £62k, with a middle fifty percent range between £55k and £107k.",
+      "category": "pay",
+      "confidence": "high",
+      "n_postings": 92,
+      "evidence_ids": [
+        "6003779286",
+        "6003668839",
+        "6003668535",
+        "6003660525",
+        "6003660424"
+      ]
+    },
+    {
+      "statement": "Skill evidence is limited by truncated descriptions, as only 140 of the 259 core postings explicitly state skills.",
+      "category": "skills",
+      "confidence": "medium",
+      "n_postings": 259,
+      "evidence_ids": []
+    },
+    {
+      "statement": "Capital One UK and Amazon are among the top employers, with 10 and 9 postings respectively.",
+      "category": "employers",
+      "confidence": "high",
+      "n_postings": 286,
+      "evidence_ids": [
+        "6003779286",
+        "6003668839",
+        "6003668535",
+        "6003660525",
+        "6003660424"
+      ]
+    }
+  ],
+  "recommendations": {
+    "job_title": "Software Engineer",
+    "salary_band": {
+      "low": 54825.0,
+      "high": 106965.0,
+      "currency": "GBP",
+      "period": "annual",
+      "basis": "postings",
+      "n_disclosed": 92,
+      "disclosure_rate": 0.3552123552123552,
+      "raw_ranges": [
+        [
+          62000.0,
+          102000.0
+        ],
+        [
+          130000.0,
+          185380.0
+        ],
+        [
+          117000.0,
+          117000.0
+        ],
+        [
+          0.0,
+          117000.0
+        ],
+        [
+          60000.0,
+          65000.0
+        ],
+        [
+          35000.0,
+          35000.0
+        ],
+        [
+          70000.0,
+          80000.0
+        ],
+        [
+          0.0,
+          7536.0
+        ],
+        [
+          0.0,
+          10400.0
+        ],
+        [
+          0.0,
+          55615.0
+        ],
+        [
+          0.0,
+          10400.0
+        ],
+        [
+          195000.0,
+          220000.0
+        ],
+        [
+          125000.0,
+          200000.0
+        ],
+        [
+          189000.0,
+          241000.0
+        ],
+        [
+          164000.0,
+          227000.0
+        ],
+        [
+          164200.0,
+          229900.0
+        ],
+        [
+          186065.0,
+          218900.0
+        ],
+        [
+          85000.0,
+          105000.0
+        ],
+        [
+          325000.0,
+          390000.0
+        ],
+        [
+          74700.0,
+          122600.0
+        ],
+        [
+          55000.0,
+          55000.0
+        ],
+        [
+          60718.0,
+          60718.0
+        ],
+        [
+          50000.0,
+          80000.0
+        ],
+        [
+          70000.0,
+          70000.0
+        ],
+        [
+          215000.0,
+          257000.0
+        ],
+        [
+          115000.0,
+          160000.0
+        ],
+        [
+          28000.0,
+          53000.0
+        ],
+        [
+          60000.0,
+          90000.0
+        ],
+        [
+          49000.0,
+          89000.0
+        ],
+        [
+          40000.0,
+          70000.0
+        ],
+        [
+          50000.0,
+          65000.0
+        ],
+        [
+          80000.0,
+          90000.0
+        ],
+        [
+          30000.0,
+          30000.0
+        ],
+        [
+          55000.0,
+          55000.0
+        ],
+        [
+          28000.0,
+          28000.0
+        ],
+        [
+          28000.0,
+          30000.0
+        ],
+        [
+          47600.0,
+          61000.0
+        ],
+        [
+          95000.0,
+          115000.0
+        ],
+        [
+          50000.0,
+          50000.0
+        ],
+        [
+          90000.0,
+          90000.0
+        ],
+        [
+          55000.0,
+          55000.0
+        ],
+        [
+          60718.0,
+          60718.0
+        ],
+        [
+          60718.0,
+          60718.0
+        ],
+        [
+          60718.0,
+          60718.0
+        ],
+        [
+          60000.0,
+          70000.0
+        ],
+        [
+          42000.0,
+          49000.0
+        ],
+        [
+          55000.0,
+          55000.0
+        ],
+        [
+          55000.0,
+          65000.0
+        ],
+        [
+          42000.0,
+          49000.0
+        ],
+        [
+          50000.0,
+          60000.0
+        ],
+        [
+          45000.0,
+          55000.0
+        ],
+        [
+          55000.0,
+          65000.0
+        ],
+        [
+          28000.0,
+          35000.0
+        ],
+        [
+          56110.0,
+          64743.0
+        ],
+        [
+          0.0,
+          10400.0
+        ],
+        [
+          26700.0,
+          26700.0
+        ],
+        [
+          26700.0,
+          26700.0
+        ],
+        [
+          26700.0,
+          26700.0
+        ],
+        [
+          26700.0,
+          26700.0
+        ],
+        [
+          35000.0,
+          35000.0
+        ],
+        [
+          30000.0,
+          30000.0
+        ],
+        [
+          80000.0,
+          90000.0
+        ],
+        [
+          60718.0,
+          60718.0
+        ],
+        [
+          0.0,
+          117000.0
+        ],
+        [
+          97000.0,
+          123000.0
+        ],
+        [
+          250000.0,
+          275000.0
+        ],
+        [
+          128842.0,
+          209368.0
+        ],
+        [
+          79230.0,
+          134700.0
+        ],
+        [
+          79230.0,
+          134700.0
+        ],
+        [
+          207000.0,
+          254667.0
+        ],
+        [
+          60000.0,
+          90000.0
+        ],
+        [
+          60000.0,
+          90000.0
+        ],
+        [
+          40000.0,
+          70000.0
+        ],
+        [
+          60000.0,
+          90000.0
+        ],
+        [
+          60000.0,
+          90000.0
+        ],
+        [
+          33000.0,
+          73000.0
+        ],
+        [
+          55000.0,
+          60000.0
+        ],
+        [
+          60000.0,
+          60000.0
+        ],
+        [
+          44496.0,
+          66744.0
+        ],
+        [
+          62400.0,
+          62400.0
+        ],
+        [
+          0.0,
+          135200.0
+        ],
+        [
+          55000.0,
+          55000.0
+        ],
+        [
+          150000.0,
+          200000.0
+        ],
+        [
+          156000.0,
+          182000.0
+        ],
+        [
+          135200.0,
+          135200.0
+        ],
+        [
+          124800.0,
+          135200.0
+        ],
+        [
+          135200.0,
+          135200.0
+        ],
+        [
+          135200.0,
+          135200.0
+        ],
+        [
+          91000.0,
+          143000.0
+        ],
+        [
+          60000.0,
+          85000.0
+        ],
+        [
+          60000.0,
+          70000.0
+        ],
+        [
+          85000.0,
+          85000.0
+        ]
+      ],
+      "rationale": null
+    },
+    "lead_skills": [
+      "AI",
+      "Python",
+      "Kubernetes",
+      "C++",
+      "Java"
+    ]
+  },
+  "hiring_outlook": {
+    "verdict": "Competitive",
+    "reason": "High demand (2,254 matching postings for a nationwide search), but the postings show no clear sign of scarcity. Based on demand signals only; candidate supply is not measured.",
+    "confidence": "low"
+  },
+  "market_context": {
+    "text": "The talent pool for software engineering roles in this region is broad and highly active.",
+    "source": "model_knowledge"
+  },
+  "run_notes": {
+    "questions_and_answers": [
+      {
+        "question_id": "role",
+        "question": "The term 'Tech' is too broad. What specific field are you interested in?",
+        "answer": "Software Engineering"
+      }
+    ],
+    "search_plan": {
+      "title": "software engineer",
+      "variants": [
+        "software developer",
+        "applications programmer"
+      ],
+      "country": "gb",
+      "where": null,
+      "max_days_old": 30,
+      "page_cap": 6,
+      "est_calls": 3,
+      "rationale": "These titles are standard industry synonyms for professionals focused on software development and coding."
+    },
+    "api_calls": 6,
+    "counts": {
+      "software engineer @ gb / 30d": 2254
+    },
+    "fetched": 300,
+    "duplicates_merged": 13,
+    "core": 259,
+    "sibling": 27,
+    "excluded": 1,
+    "broaden_retries": 0,
+    "assumptions": [
+      "currency defaulted from country: GBP",
+      "no city/region given, searching all of the United Kingdom"
+    ],
+    "data_limitations": [
+      "Postings come from one job board (Adzuna), so the counts describe what is listed there, not every opening in the market.",
+      "Adzuna job descriptions are cut at 500 characters, so skill counts may be understated.",
+      "The hiring outlook uses demand-side signals only; candidate supply is not measured.",
+      "call budget reached; 1 planned search call(s) skipped",
+      "more postings matched than were fetched (call/page cap); totals use Adzuna's count, skills and pay use the fetched sample",
+      "Only the newest postings were fetched, so recency is not used for the outlook."
+    ],
+    "errors": []
+  }
+}

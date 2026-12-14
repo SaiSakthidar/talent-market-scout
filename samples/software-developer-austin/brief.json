@@ -1,0 +1,301 @@
+{
+  "role": "Software Developer",
+  "location": "Austin",
+  "summary": "There are 165 core postings for Software Developer roles in Austin. These opportunities are distributed across 87 distinct employers.",
+  "insights": [
+    {
+      "statement": "There are 193 demand postings for this role and adjacent positions in the Austin area.",
+      "category": "demand",
+      "confidence": "high",
+      "n_postings": 165,
+      "evidence_ids": [
+        "6003097843",
+        "6002709028",
+        "6002350218",
+        "6001359358",
+        "6001303317"
+      ]
+    },
+    {
+      "statement": "Pay is disclosed in 26% of core postings, with a median salary of $169k.",
+      "category": "pay",
+      "confidence": "medium",
+      "n_postings": 43,
+      "evidence_ids": [
+        "6002350218",
+        "6001359358",
+        "6001303317",
+        "6001190820",
+        "6001012042"
+      ]
+    },
+    {
+      "statement": "Skill evidence is limited by truncated descriptions, as only 104 of the 165 core postings state any skills.",
+      "category": "skills",
+      "confidence": "medium",
+      "n_postings": 165,
+      "evidence_ids": []
+    },
+    {
+      "statement": "AI is the most requested skill, appearing in 41 postings, which represents 25% of the core postings.",
+      "category": "skills",
+      "confidence": "medium",
+      "n_postings": 165,
+      "evidence_ids": []
+    },
+    {
+      "statement": "Oracle is the top employer with 35 postings, followed by Visa with 15 and Amazon with 13.",
+      "category": "employers",
+      "confidence": "high",
+      "n_postings": 193,
+      "evidence_ids": [
+        "6003097843",
+        "6002709028",
+        "6002350218",
+        "6001359358",
+        "6001303317"
+      ]
+    }
+  ],
+  "recommendations": {
+    "job_title": "Software Developer",
+    "salary_band": {
+      "low": 148025.0,
+      "high": 190000.0,
+      "currency": "USD",
+      "period": "annual",
+      "basis": "postings",
+      "n_disclosed": 43,
+      "disclosure_rate": 0.2606060606060606,
+      "raw_ranges": [
+        [
+          143700.0,
+          194400.0
+        ],
+        [
+          124384.0,
+          158999.0
+        ],
+        [
+          143700.0,
+          194400.0
+        ],
+        [
+          143700.0,
+          194400.0
+        ],
+        [
+          96500.0,
+          209500.0
+        ],
+        [
+          168100.0,
+          227400.0
+        ],
+        [
+          416000.0,
+          624000.0
+        ],
+        [
+          79800.0,
+          178100.0
+        ],
+        [
+          143700.0,
+          194400.0
+        ],
+        [
+          143700.0,
+          194400.0
+        ],
+        [
+          143700.0,
+          194400.0
+        ],
+        [
+          143700.0,
+          194400.0
+        ],
+        [
+          143700.0,
+          194400.0
+        ],
+        [
+          82000.0,
+          136000.0
+        ],
+        [
+          138000.0,
+          200000.0
+        ],
+        [
+          79200.0,
+          209500.0
+        ],
+        [
+          168100.0,
+          227400.0
+        ],
+        [
+          134500.0,
+          214700.0
+        ],
+        [
+          144000.0,
+          234000.0
+        ],
+        [
+          108036.0,
+          135044.0
+        ],
+        [
+          143700.0,
+          194400.0
+        ],
+        [
+          122700.0,
+          122700.0
+        ],
+        [
+          110000.0,
+          120000.0
+        ],
+        [
+          131700.0,
+          171700.0
+        ],
+        [
+          108000.0,
+          148500.0
+        ],
+        [
+          160000.0,
+          220000.0
+        ],
+        [
+          152200.0,
+          243700.0
+        ],
+        [
+          86500.0,
+          134400.0
+        ],
+        [
+          131600.0,
+          210300.0
+        ],
+        [
+          195900.0,
+          314000.0
+        ],
+        [
+          133300.0,
+          213400.0
+        ],
+        [
+          153500.0,
+          245900.0
+        ],
+        [
+          285376.0,
+          456976.0
+        ],
+        [
+          133300.0,
+          213400.0
+        ],
+        [
+          112100.0,
+          173400.0
+        ],
+        [
+          143700.0,
+          194400.0
+        ],
+        [
+          83000.0,
+          127800.0
+        ],
+        [
+          160000.0,
+          220000.0
+        ],
+        [
+          155000.0,
+          180000.0
+        ],
+        [
+          189000.0,
+          315000.0
+        ],
+        [
+          161000.0,
+          299000.0
+        ],
+        [
+          131000.0,
+          245000.0
+        ],
+        [
+          175000.0,
+          225000.0
+        ]
+      ],
+      "rationale": null
+    },
+    "lead_skills": [
+      "AI",
+      ".NET",
+      "Java",
+      "Generative AI",
+      "Full Stack Web Development"
+    ]
+  },
+  "hiring_outlook": {
+    "verdict": "Hard to fill",
+    "reason": "High demand (495 matching postings for a city search) together with signs of heavy hiring (bulk hiring and a few dominant employers). Based on demand signals only; candidate supply is not measured.",
+    "confidence": "low"
+  },
+  "market_context": null,
+  "run_notes": {
+    "questions_and_answers": [],
+    "search_plan": {
+      "title": "software developer",
+      "variants": [
+        "software engineer",
+        "application developer"
+      ],
+      "country": "us",
+      "where": "Austin",
+      "max_days_old": 30,
+      "page_cap": 6,
+      "est_calls": 3,
+      "rationale": "These titles are standard industry synonyms for the same core software development role."
+    },
+    "api_calls": 6,
+    "counts": {
+      "software developer @ Austin / 30d": 70,
+      "software engineer @ Austin / 30d": 410,
+      "application developer @ Austin / 30d": 15
+    },
+    "fetched": 235,
+    "duplicates_merged": 41,
+    "core": 165,
+    "sibling": 28,
+    "excluded": 1,
+    "broaden_retries": 0,
+    "assumptions": [
+      "currency defaulted from country: USD"
+    ],
+    "data_limitations": [
+      "Postings come from one job board (Adzuna), so the counts describe what is listed there, not every opening in the market.",
+      "Adzuna job descriptions are cut at 500 characters, so skill counts may be understated.",
+      "The hiring outlook uses demand-side signals only; candidate supply is not measured.",
+      "call budget reached; 1 planned search call(s) skipped",
+      "more postings matched than were fetched (call/page cap); totals use Adzuna's count, skills and pay use the fetched sample",
+      "Pay statistics are dominated by Amazon (26% of disclosed salaries) and may reflect that employer.",
+      "Only the newest postings were fetched, so recency is not used for the outlook."
+    ],
+    "errors": []
+  }
+}

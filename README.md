@@ -6,8 +6,7 @@ ask for, and how hard the role will be to hire. Every number is computed in Pyth
 postings (Adzuna); the LLM only does language work.
 
 > Status: complete and exercised live on Gemini (`gemini-3.1-flash-lite`), Cloudflare Clef and Adzuna.
-> Sample briefs are not included in this repository (see `samples/README.md`);
-> 129 offline tests pass with no keys.
+> Two sample runs are in [`samples/`](samples/README.md); 129 offline tests pass with no keys.
 
 ## Architecture
 
@@ -71,8 +70,7 @@ Three routing functions are pure and unit-tested. `route_clarity` goes to planni
 - Outlook: demand is the API's total matches on a log scale between a quiet and a busy level for the search scope (city 30 to 400, state 100 to 1,200, nationwide 300 to 5,000). Three signals count as heavy hiring: reposts, openings per employer, and the five largest employers' share. "Hard to fill" needs high demand and at least two signals. "Favourable" needs low demand, no signals, an uncut search and at least 25 postings. Everything else is "Competitive", and confidence never rises above medium.
 - Grounding: the LLM's prose is checked against the computed facts, with units. A number followed by `%` must match a percentage in the facts, and one followed by "days" must match a window. A failed check gets one retry with feedback, then a plain template text.
 
-The diagrams are drawn in [`docs/diagrams/architecture.html`](docs/diagrams/architecture.html) with rough.js
-(MIT, vendored) and exported as PNG. More reasoning is in the decision log [`docs/assumptions.md`](docs/assumptions.md)
+More reasoning is in the decision log [`docs/assumptions.md`](docs/assumptions.md)
 and the short [`docs/writeup.md`](docs/writeup.md).
 
 ## Setup
@@ -100,8 +98,8 @@ earlier (the recordings are gitignored, so a fresh clone has none; use `live` fi
 ## Run
 
 ```bash
-uv run python -m scout run --role "Data Analyst" --country in --region Bangalore --out ../samples/data-analyst-bangalore
-uv run python -m scout run --role "Engineer" --country us --region Texas       # triggers the clarify pause
+uv run python -m scout run --role "Software Developer" --country us --region Austin --out ../samples/software-developer-austin
+uv run python -m scout run --role "Tech" --country gb --out ../samples/tech-uk   # triggers the clarify pause
 uv run python -m scout graph                                                    # print the graph as Mermaid
 ```
 

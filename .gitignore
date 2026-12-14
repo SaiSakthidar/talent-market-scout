@@ -16,7 +16,13 @@ node_modules/
 docs/superpowers/
 docs/private-notes/
 samples/*/
+!samples/software-developer-austin/
+!samples/tech-uk/
 # design-tool working files (kept on disk, not published)
 .impeccable/
 DESIGN.md
 PRODUCT.md
+# local dev helpers (kept on disk, not published)
+docs/diagrams/
+backend/scripts/
+docker-compose.replay.yml
