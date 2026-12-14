@@ -26,3 +26,4 @@ PRODUCT.md
 docs/diagrams/
 backend/scripts/
 docker-compose.replay.yml
+docs/assumptions.md

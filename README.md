@@ -70,8 +70,7 @@ Three routing functions are pure and unit-tested. `route_clarity` goes to planni
 - Outlook: demand is the API's total matches on a log scale between a quiet and a busy level for the search scope (city 30 to 400, state 100 to 1,200, nationwide 300 to 5,000). Three signals count as heavy hiring: reposts, openings per employer, and the five largest employers' share. "Hard to fill" needs high demand and at least two signals. "Favourable" needs low demand, no signals, an uncut search and at least 25 postings. Everything else is "Competitive", and confidence never rises above medium.
 - Grounding: the LLM's prose is checked against the computed facts, with units. A number followed by `%` must match a percentage in the facts, and one followed by "days" must match a window. A failed check gets one retry with feedback, then a plain template text.
 
-More reasoning is in the decision log [`docs/assumptions.md`](docs/assumptions.md)
-and the short [`docs/writeup.md`](docs/writeup.md).
+More reasoning is in the short [`docs/writeup.md`](docs/writeup.md).
 
 ## Setup
 

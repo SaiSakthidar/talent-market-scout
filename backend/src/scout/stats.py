@@ -55,7 +55,7 @@ def skill_stats(batches: list[BatchSkills], n_core: int, top: int = 10) -> list[
     ]
 
 
-SCOPE_ANCHORS = {"city": (30, 400), "state": (100, 1200), "country": (300, 5000)}  # judgement calls, see docs/assumptions.md
+SCOPE_ANCHORS = {"city": (30, 400), "state": (100, 1200), "country": (300, 5000)}  # judgement calls, tuned on real runs
 SCOPE_LABEL = {"city": "city", "state": "state-wide", "country": "nationwide"}
 MIN_SIGNAL_SAMPLE = 25  # fewer demand postings than this and the heavy-hiring signals are not trusted
 HIGH, LOW = 0.67, 0.33
